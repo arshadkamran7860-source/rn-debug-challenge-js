@@ -1,0 +1,107 @@
+import { StyleSheet } from 'react-native';
+import { scale, verticalScale } from '../../utils/responsive';
+
+export default StyleSheet.create({
+  container: { padding: scale(20), backgroundColor: '#f8fafc' },
+  center: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#f8fafc',
+    padding: scale(20),
+  },
+  loadingText: { marginTop: verticalScale(12), fontSize: 15, color: '#64748b' },
+  errorText: { fontSize: 16, color: '#ef4444', textAlign: 'center' },
+  profileCard: {
+    backgroundColor: '#ffffff',
+    borderRadius: scale(16),
+    padding: scale(24),
+    alignItems: 'center',
+    shadowColor: '#0f172a',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.05,
+    shadowRadius: scale(12),
+    elevation: 3,
+    marginBottom: verticalScale(20),
+    borderWidth: 1,
+    borderColor: '#f1f5f9',
+  },
+  avatar: {
+    width: scale(110),
+    height: scale(110),
+    borderRadius: scale(55),
+    backgroundColor: '#f1f5f9',
+    borderWidth: 3,
+    borderColor: '#6366f1',
+  },
+  name: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: '#0f172a',
+    marginTop: verticalScale(16),
+  },
+  companyName: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#6366f1',
+    marginTop: verticalScale(6),
+  },
+  role: { fontSize: 13, color: '#64748b', marginTop: verticalScale(2) },
+  detailsSection: {
+    backgroundColor: '#ffffff',
+    borderRadius: scale(16),
+    padding: scale(20),
+    shadowColor: '#0f172a',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.05,
+    shadowRadius: scale(12),
+    elevation: 3,
+    marginBottom: verticalScale(24),
+    borderWidth: 1,
+    borderColor: '#f1f5f9',
+  },
+  detailRow: {
+    borderBottomWidth: 1,
+    borderColor: '#f1f5f9',
+    paddingVertical: verticalScale(12),
+  },
+  detailLabel: {
+    fontSize: 12,
+    color: '#94a3b8',
+    textTransform: 'uppercase',
+    fontWeight: '600',
+    letterSpacing: 0.5,
+  },
+  detailValue: {
+    fontSize: 15,
+    color: '#334155',
+    marginTop: verticalScale(4),
+    fontWeight: '500',
+  },
+  favoriteBtn: {
+    paddingVertical: verticalScale(14),
+    borderRadius: scale(12),
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1.5,
+  },
+  favoriteBtnInactive: {
+    backgroundColor: '#ffffff',
+    borderColor: '#e2e8f0',
+  },
+  favoriteBtnActive: {
+    backgroundColor: '#fef9c3',
+    borderColor: '#eab308',
+  },
+  favoriteBtnText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#475569',
+  },
+  favoriteBtnTextActive: {
+    color: '#a16207',
+  },
+  pressed: {
+    opacity: 0.8,
+  },
+});

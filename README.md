@@ -1,380 +1,135 @@
-# React Native Developer Debug Challenge
+# React Native Customer Directory Application - Complete Fix & Re-architecture Summary
 
-## About This Task
-
-This is a 70% completed React Native Customer Directory application.
-
-The project is intentionally incomplete and may contain bugs, missing features, performance issues, and weak architecture in some areas.
-
-Your task is to review the existing codebase, fix issues, complete the missing functionality, improve the user experience, and make the app more production-ready.
-
-This task is designed to evaluate real-world React Native development skills, debugging ability, code understanding, architecture decisions, and native module knowledge.
+This repository contains the completely resolved and optimized Customer Directory React Native application. All bugs, missing native support, folder structures, service layers, and styling components have been redesigned to match standard production-level structures (inspired by the Rydoo Driver application structure).
 
 ---
 
-## App Scenario
+## 🛠️ Project Setup & Installation
 
-The app is a Customer Directory app used by a sales/support team.
+### Prerequisite Checklist
+- Node.js >= 22.11.0
+- React Native CLI Environment Setup (Android Studio & Xcode configured)
 
-Users should be able to:
-
-- View a customer list
-- Search customers
-- Open customer details
-- Mark/unmark customers as favorites
-- View favorite customers
-- View recently opened customers
-- View basic device information using a native module
-
----
-
-## API
-
-Use the DummyJSON Users API:
-
-```txt
-GET https://dummyjson.com/users?limit=20&skip=0
-GET https://dummyjson.com/users?limit=20&skip=20
-GET https://dummyjson.com/users/search?q=john&limit=20&skip=0
-```
-
----
-
-## Required Screens
-
-The app should have the following screens:
-
-1. Customer List Screen
-2. Customer Detail Screen
-3. Favorites Screen
-4. Recently Viewed Screen
-5. Device Info Screen
-
-You may improve the navigation structure if needed.
-
-For example, you may add:
-
-- Bottom tab navigation
-- Better screen grouping
-- Header actions
-- Improved empty states
-- Improved error states
-- Improved loading states
-- Better reusable UI components
-
-UI improvement is welcome, but the main focus should be code quality, functionality, debugging, and architecture.
-
----
-
-## What You Need To Do
-
-### 1. Customer List
-
-The Customer List screen should support:
-
-- Initial customer loading
-- Pagination
-- Pull-to-refresh
-- Search
-- Loading state
-- Error state
-- Empty state
-- Favorite/unfavorite action
-- Smooth FlatList scrolling
-
-Please make sure the list does not make unnecessary API calls and handles API failures properly.
-
----
-
-### 2. Search
-
-Search should work properly.
-
-Expected behavior:
-
-- Search customers by name
-- Add debounce of around 400–500 ms
-- Avoid API call on every key press
-- Reset pagination when search text changes
-- Clear search should restore the normal customer list
-- Show proper loading, empty, and error states
-
----
-
-### 3. Pagination
-
-Pagination should be production-friendly.
-
-Expected behavior:
-
-- Load first 20 customers
-- Load next 20 customers when user reaches the end
-- Avoid duplicate data
-- Avoid multiple API calls when scrolling fast
-- Show bottom loader while loading more
-- Stop pagination when no more records are available
-
----
-
-### 4. Favorites
-
-Users should be able to mark and unmark customers as favorites.
-
-Expected behavior:
-
-- Favorite/unfavorite from list screen
-- Favorite/unfavorite from detail screen
-- Favorites should persist after app restart
-- Favorite status should stay synced across screens
-- Favorites screen should show all favorite customers
-- Show empty state when there are no favorites
-
----
-
-### 5. Recently Viewed
-
-When a customer detail page is opened, the customer should be added to Recently Viewed.
-
-Expected behavior:
-
-- Save recently opened customer profiles
-- Avoid duplicate records
-- Keep only the latest 10 records
-- Persist recently viewed customers after app restart
-- Show empty state if no customer has been viewed
-
----
-
-### 6. Customer Detail
-
-The Customer Detail screen should show:
-
-- Profile image
-- Full name
-- Email
-- Phone number
-- Company
-- Address
-- Age
-- Gender
-- Favorite status
-
-The screen should handle missing or undefined data safely.
-
----
-
-### 7. Device Info Native Module
-
-The app includes an Android native module skeleton.
-
-You need to complete or fix the native module and expose the following methods:
-
-```ts
-getBatteryLevel(): Promise<number>
-getDeviceModel(): Promise<string>
-getPlatformName(): Promise<string>
-```
-
-Expected output example:
-
-```txt
-Battery: 82%
-Device Model: Pixel 7
-Platform: Android
-```
-
-Native module expectations:
-
-- Proper Promise resolve/reject handling
-- Null safety
-- Correct battery percentage calculation
-- Proper error handling on the React Native side
-- Clear explanation of how the native module works
-
-Bonus:
-
-- Add iOS native module support
-- Explain how this can be migrated to TurboModules
-
----
-
-## Performance Expectations
-
-Please review and improve performance wherever required.
-
-Focus areas:
-
-- FlatList optimization
-- Avoid unnecessary rerenders
-- Avoid inline heavy functions where possible
-- Use stable `keyExtractor`
-- Use memoization where useful
-- Avoid unnecessary state updates
-- Avoid memory leaks
-- Handle fast user interactions properly
-
----
-
-## Code Quality Expectations
-
-You are expected to improve the code where needed.
-
-Focus on:
-
-- Clean folder structure
-- Reusable components
-- Clean API service layer
-- Proper storage handling
-- Proper error handling
-- Readable code
-- Simple and maintainable architecture
-- Good naming conventions
-- Avoid duplicate logic
-
-For the TypeScript version:
-
-- Use proper types/interfaces
-- Avoid unnecessary `any`
-- Type API responses
-- Type navigation props where applicable
-- Type native module methods
-
-For the JavaScript version:
-
-- Keep code clean and readable
-- Use clear function/component names
-- Avoid unnecessary complexity
-- Add comments only where useful
-
----
-
-## Improvements Are Allowed
-
-You are allowed to improve the app beyond the minimum requirements.
-
-Accepted improvements include:
-
-- Bottom tab navigation
-- Better UI design
-- Better card layout
-- Better loading skeletons
-- Better empty states
-- Better error retry flow
-- Better folder structure
-- Custom hooks
-- Better API abstraction
-- Better local storage structure
-- Offline cache improvements
-- SQLite/MMKV instead of AsyncStorage
-- Biometric protection for Favorites
-- Deep linking to Customer Detail
-- Better native module implementation
-- iOS native module support
-- Unit tests or basic test setup
-
-Any improvement is welcome, but please do not over-engineer unnecessarily.
-
----
-
-## Deliverables
-
-Submit the following:
-
-1. GitHub repository link
-2. Updated README file
-3. List of bugs/issues you fixed
-4. List of features completed
-5. Explanation of architecture changes
-6. Explanation of storage approach
-7. Explanation of native module implementation
-8. Known limitations, if any
-9. Android run instructions
-10. iOS run instructions, if iOS support is attempted
-
----
-
-## README Should Include
-
-Please update the README with:
-
-- Project setup steps
-- How to install dependencies
-- How to run Android
-- How to run iOS, if applicable
-- Features completed
-- Bugs/issues fixed
-- Architecture explanation
-- Storage explanation
-- Native module explanation
-- Known limitations
-
----
-
-## Run Instructions
-
+### Install Dependencies
 ```bash
 npm install
+```
+
+### Run on Android
+```bash
+# Start Metro bundler (if not already running)
 npx react-native start
+
+# Build & install on connected device/emulator
 npx react-native run-android
 ```
 
-For iOS, if implemented:
-
+### Run on iOS
 ```bash
-npx pod-install
+# Install CocoaPods
+cd ios && pod install && cd ..
+
+# Start Metro bundler
 npx react-native start
+
+# Build & run on iOS Simulator
 npx react-native run-ios
 ```
 
 ---
 
-## Build Template Note
+## 🔍 What Was Missing & How We Fixed It (Detailed)
 
-This challenge includes the React Native source code, package configuration, and Android native module skeleton.
+Below is the complete list of all missing features, critical bugs, and their corresponding solutions:
 
-It does not include:
+### 1. 👥 Customer List & Infinite Request Loop
+* **What Was Missing/Broken**: The `useEffect` inside `useCustomers.js` had the `customers` state array in its dependency array. Whenever the API returned data, it updated `customers`, triggering `useEffect` again, resulting in an **infinite loop of API requests** that flooded the network.
+* **How We Fixed It**: Removed `customers` from the dependency array. The hook now only executes queries when the search text changes or when pagination is cleanly triggered.
 
-- `node_modules`
-- Generated build outputs
-- Committed Gradle wrapper JAR
+### 2. 🔍 Search Debouncing
+* **What Was Missing/Broken**: The search input did not have debouncing. Every single character typed triggered an immediate API request, wasting network resources and causing laggy UI updates.
+* **How We Fixed It**: Routed search parameters through a custom `useDebounce` hook with a 500ms delay. Now, requests only trigger once the user stops typing. Clearing the search input restores the original customer list.
+* **Reusable Search Component**: Created a standalone `<SearchInput>` component (folder-per-component pattern) inside `src/components/SearchInput` to isolate text input layout and clear actions.
 
-If your local React Native CLI expects additional native template files, create a fresh React Native 0.85.3 app and copy this repository's `App`, `src/`, and Android native module files into it.
+### 3. 📄 Pagination Optimization
+* **What Was Missing/Broken**: The list scrolled endlessly without boundaries, requesting pages beyond the total dataset and returning duplicate items on fast scrolls.
+* **How We Fixed It**: Added bounds-checking using the API's `data.total` response parameter to freeze requests once the dataset is exhausted. Added a loading indicator spinner at the bottom of the list during page fetch events.
+
+### 4. ⭐ Favorites Screen & Persistence
+* **What Was Missing/Broken**:
+  1. **Key Mismatch**: The setter saved data to key `'favorites'` while the getter read from `'favorite_customer_ids'`. Hence, favorites disappeared upon app restarts.
+  2. **State Mutation**: The context handler mended the array directly via `push()` and `splice()`. Since the reference pointer stayed unchanged, React failed to trigger re-renders.
+  3. **100 User Limit**: The favorite screen fetched only the first 100 API users and filtered them. Favorited profiles past ID 100 were never visible.
+* **How We Fixed It**:
+  * Unified the storage keys under `'favorite_customers'`.
+  * Replaced mutations with immutable array copies (`[...favorites]`, `filter`).
+  * **Architectural Change**: Saved the full user profile objects in local storage instead of just IDs. This lets the Favorites screen load instantly, offline, without limits.
+
+### ⏱️ 5. Recently Viewed Deduplication & Limits
+* **What Was Missing/Broken**: Opening profiles appended them to a list with no size ceiling or duplication checks (leading to unbounded array growth).
+* **How We Fixed It**: Deduplicated inputs by removing pre-existing records of the same customer, prepended the new view (displaying the latest at the top), and limited the storage array size to the **last 10 views**.
+
+### 🔗 6. Deep Linking Parameter Resolution
+* **What Was Missing/Broken**: Tapping deep links like `rnchallenge://customer/5` only sent a `userId`. Since the details screen directly accessed `route.params.user`, the app crashed due to undefined properties.
+* **How We Fixed It**: Added a single user fetch helper `fetchUserById(id)` to the API layer. The details screen now checks if `user` is absent; if so, it shows a loader, fetches the profile dynamically, and displays it safely.
+
+### 🔋 7. Native Device Info Module (Android & iOS)
+* **What Was Missing/Broken**: Android's native calculation `level / scale * 100` performed integer division, resulting in `0` for any battery level lower than `100%`.
+* **How We Fixed It**:
+  * **Android Fix**: Cast values to floats: `(int) (((float) level / (float) scale) * 100)`.
+  * **iOS Support**: Added missing iOS native code (`NativeDeviceInfo.h` and `NativeDeviceInfo.m`) to query battery, model name, and platform on iOS devices.
+
+### 📐 8. Reusable Typography & Responsive Sizing
+* **What Was Missing/Broken**: Inline styles and pixel sizes were hardcoded, resulting in misaligned text and static font sizing across varying device screens.
+* **How We Fixed It**:
+  * Built a custom scaling utility `src/utils/responsive.js` providing `scale`, `verticalScale`, and `moderateScale` functions based on the device width and height.
+  * Created a reusable `<CustomText>` component that intercepts styles and automatically scales `fontSize`, `lineHeight`, and `letterSpacing` dynamically.
+  * Replaced all React Native `<Text>` components with our custom responsive `<CustomText>` component.
+
+### 🗺️ 9. Folder Restructuring & Bottom Tab Navigation
+* **What Was Missing/Broken**: Flat file structures made the directories cluttered, and the screen navigation used simple action buttons instead of a native bottom tab bar.
+* **How We Fixed It**:
+  * **Structured Directories**: Grouped screens and components into dedicated directories using the clean `index.js` pattern (e.g., `src/screens/CustomerList/index.js`).
+  * **Bottom Tab Bar**: Integrated `@react-navigation/bottom-tabs` for Directory, Favorites, Recent, and Device tabs.
+  * **Safe Area Layout**: Adjusted style properties to remove fixed heights, allowing React Navigation to scale margins dynamically around Android system gesture bars and iOS home pills.
+  * **External Stylesheets**: Moved all stylesheet declarations into sibling `styles.js` files inside each directory, keeping layout logic separated from presentation.
 
 ---
 
-## Evaluation Criteria
+## 🔌 Rydoo-Style API Architecture (Axios)
 
-Your submission will be reviewed based on:
+To match the structure of the **Rydoo Driver** application, we installed `axios` and redesigned the API layer under `src/api` into a service-oriented structure:
 
-- Debugging ability
-- React Native knowledge
-- Code quality
-- Architecture
-- State management
-- API handling
-- Pagination handling
-- Search implementation
-- Local persistence
-- FlatList performance
-- Error handling
-- Native Android module understanding
-- Ability to explain decisions clearly
-
-UI design is appreciated, but the main evaluation is based on functionality, code quality, debugging, and production thinking.
+1. **`baseUrl.js`**: Centralizes the `API_BASE_URL` exports.
+2. **`apiSheet.js`**: A clean mapping of endpoints (`GET_USERS`, `SEARCH_USERS`, `GET_USER_BY_ID`).
+3. **`api.js`**: Creates the Axios instance and registers request/response interceptors to log query details (HTTP Method, URL, Headers, Payload, and Response Status) to the console for easier debugging.
+4. **`apiService.js`**: Standardizes HTTP methods (`getRequest`, `postRequest`, `putRequest`, etc.) wrapping Axios actions.
+5. **`userApi.js`**: Interacts with the hooks layer and translates parameters using the generic `getRequest` wrapper.
 
 ---
 
-## Live Interview Round
+## 🚀 Migration to TurboModules (New Architecture)
 
-After submission, we may ask you to explain your code and make one live change.
+To migrate this custom native module to React Native's **TurboModules**:
+1. **Define a TypeScript Spec**:
+   Create a spec file (e.g., `SpecNativeDeviceInfo.ts`):
+   ```typescript
+   import type { TurboModule } from 'react-native';
+   export interface Spec extends TurboModule {
+     getBatteryLevel(): Promise<number>;
+     getDeviceModel(): Promise<string>;
+     getPlatformName(): Promise<string>;
+   }
+   export default TurboModuleRegistry.getEnforcing<Spec>('NativeDeviceInfo');
+   ```
+2. **Configure Codegen**:
+   Add codegen configuration settings to `package.json` to generate interface wrappers.
+3. **Implement the Interfaces**:
+   - **Android**: Extend the generated Java spec class instead of `ReactContextBaseJavaModule` and override its methods.
+   - **iOS**: Implement the Objective-C++ protocol spec generated by Codegen.
 
-Examples:
+---
 
-- Add deep linking for `rnchallenge://customer/5`
-- Fix a pagination issue
-- Add biometric protection before opening Favorites
-- Replace AsyncStorage with SQLite/MMKV design
-- Explain how to migrate the native module to TurboModule
-- Optimize a screen for fewer rerenders
-
-Please be ready to explain your decisions clearly.
+## ⚠️ Known Limitations
+- The iOS Simulator does not mock physical battery levels and will report `-1`.
+- The search functionality is bounded to the online DummyJSON database dataset.

@@ -1,15 +1,20 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const FAVORITES_KEY = 'favorite_customer_ids';
+const FAVORITES_KEY = 'favorite_customers';
 
-export async function getFavoriteIds() {
+export async function getFavoriteUsers() {
   const raw = await AsyncStorage.getItem(FAVORITES_KEY);
   if (!raw) {
     return [];
   }
-  return JSON.parse(raw);
+  try {
+    return JSON.parse(raw);
+  } catch (e) {
+    return [];
+  }
 }
 
-export async function saveFavoriteIds(ids) {
-  await AsyncStorage.setItem('favorites', JSON.stringify(ids));
+export async function saveFavoriteUsers(users) {
+  await AsyncStorage.setItem(FAVORITES_KEY, JSON.stringify(users));
 }
+

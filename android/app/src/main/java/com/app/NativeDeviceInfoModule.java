@@ -21,21 +21,38 @@ public class NativeDeviceInfoModule extends ReactContextBaseJavaModule {
 
   @ReactMethod
   public void getBatteryLevel(Promise promise) {
-    IntentFilter filter = new IntentFilter(Intent.ACTION_BATTERY_CHANGED);
-    Intent batteryStatus = getReactApplicationContext().registerReceiver(null, filter);
-    int level = batteryStatus.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
-    int scale = batteryStatus.getIntExtra(BatteryManager.EXTRA_SCALE, -1);
-    int batteryPercentage = level / scale * 100;
-    promise.resolve(batteryPercentage);
+    try {
+      IntentFilter filter = new IntentFilter(Intent.ACTION_BATTERY_CHANGED);
+      Intent batteryStatus = getReactApplicationContext().registerReceiver(null, filter);
+      if (batteryStatus == null) {
+        promise.resolve(-1);
+        return;
+      }
+      int level = batteryStatus.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+      int scale = batteryStatus.getIntExtra(BatteryManager.EXTRA_SCALE, -1);
+      if (level == -1 || scale == -1 || scale == 0) {
+        promise.resolve(-1);
+        return;
+      }
+      int batteryPercentage = (int) (((float) level / (float) scale) * 100);
+      promise.resolve(batteryPercentage);
+    } catch (Exception e) {
+      promise.reject("BATTERY_ERROR", e.getMessage());
+    }
   }
 
   @ReactMethod
   public void getDeviceModel(Promise promise) {
-    promise.resolve(Build.MODEL);
+    try {
+      promise.resolve(Build.MODEL);
+    } catch (Exception e) {
+      promise.reject("MODEL_ERROR", e.getMessage());
+    }
   }
 
   @ReactMethod
   public void getPlatformName(Promise promise) {
-    promise.resolve("android");
+    promise.resolve("Android");
   }
 }
+

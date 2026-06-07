@@ -1,33 +1,35 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { getFavoriteIds, saveFavoriteIds } from '../storage/favoriteStorage';
+import { getFavoriteUsers, saveFavoriteUsers } from '../storage/favoriteStorage';
 
 const FavoritesContext = createContext(undefined);
 
 export function FavoritesProvider({ children }) {
-  const [favoriteIds, setFavoriteIds] = useState([]);
+  const [favorites, setFavorites] = useState([]);
 
   useEffect(() => {
-    getFavoriteIds()
-      .then(setFavoriteIds)
-      .catch(() => setFavoriteIds([]));
+    getFavoriteUsers()
+      .then(setFavorites)
+      .catch(() => setFavorites([]));
   }, []);
 
-  const isFavorite = id => favoriteIds.includes(id);
+  const isFavorite = id => favorites.some(u => u.id === id);
 
-  const toggleFavorite = id => {
-    if (favoriteIds.includes(id)) {
-      const index = favoriteIds.indexOf(id);
-      favoriteIds.splice(index, 1);
+  const toggleFavorite = user => {
+    if (!user || !user.id) return;
+    const isFav = favorites.some(u => u.id === user.id);
+    let updated;
+    if (isFav) {
+      updated = favorites.filter(u => u.id !== user.id);
     } else {
-      favoriteIds.push(id);
+      updated = [...favorites, user];
     }
-    setFavoriteIds(favoriteIds);
-    saveFavoriteIds(favoriteIds);
+    setFavorites(updated);
+    saveFavoriteUsers(updated);
   };
 
   return (
     <FavoritesContext.Provider
-      value={{ favoriteIds, isFavorite, toggleFavorite }}
+      value={{ favorites, isFavorite, toggleFavorite }}
     >
       {children}
     </FavoritesContext.Provider>
@@ -41,3 +43,4 @@ export function useFavorites() {
   }
   return context;
 }
+

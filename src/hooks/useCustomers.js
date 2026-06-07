@@ -10,36 +10,75 @@ export function useCustomers(searchText) {
   const [loadingMore, setLoadingMore] = useState(false);
   const [page, setPage] = useState(0);
   const [error, setError] = useState(null);
+  const [hasMore, setHasMore] = useState(true);
 
   const loadInitial = useCallback(async () => {
     setLoading(true);
-    const data = await fetchUsers(PAGE_SIZE, 0, searchText);
-    setCustomers(data.users);
-    setPage(0);
-    setLoading(false);
+    setError(null);
+    try {
+      const data = await fetchUsers(PAGE_SIZE, 0, searchText);
+      const fetchedUsers = data.users || [];
+      setCustomers(fetchedUsers);
+      setPage(0);
+      setHasMore(fetchedUsers.length < (data.total || 0));
+    } catch (err) {
+      setError(err?.message || 'Failed to fetch customers');
+    } finally {
+      setLoading(false);
+    }
   }, [searchText]);
 
   useEffect(() => {
     loadInitial();
-  }, [loadInitial, customers]);
+  }, [loadInitial]);
 
   const refresh = async () => {
     setRefreshing(true);
-    await loadInitial();
-    setRefreshing(false);
+    setError(null);
+    try {
+      const data = await fetchUsers(PAGE_SIZE, 0, searchText);
+      const fetchedUsers = data.users || [];
+      setCustomers(fetchedUsers);
+      setPage(0);
+      setHasMore(fetchedUsers.length < (data.total || 0));
+    } catch (err) {
+      setError(err?.message || 'Failed to refresh customers');
+    } finally {
+      setRefreshing(false);
+    }
   };
 
   const loadMore = async () => {
-    if (loadingMore) {
+    if (loadingMore || !hasMore || loading) {
       return;
     }
 
     setLoadingMore(true);
+    setError(null);
     const nextPage = page + 1;
-    const data = await fetchUsers(PAGE_SIZE, nextPage * PAGE_SIZE, searchText);
-    setCustomers([...customers, ...data.users]);
-    setPage(nextPage);
-    setLoadingMore(false);
+    try {
+      const data = await fetchUsers(PAGE_SIZE, nextPage * PAGE_SIZE, searchText);
+      const newUsers = data.users || [];
+      
+      // Deduplicate loaded users just in case
+      setCustomers(prev => {
+        const merged = [...prev, ...newUsers];
+        const unique = merged.reduce((acc, current) => {
+          if (!acc.find(item => item.id === current.id)) {
+            acc.push(current);
+          }
+          return acc;
+        }, []);
+        return unique;
+      });
+
+      setPage(nextPage);
+      setHasMore(customers.length + newUsers.length < (data.total || 0));
+    } catch (err) {
+      setError(err?.message || 'Failed to load more customers');
+    } finally {
+      setLoadingMore(false);
+    }
   };
 
   return {
@@ -48,9 +87,11 @@ export function useCustomers(searchText) {
     refreshing,
     loadingMore,
     error,
+    hasMore,
     refresh,
     loadMore,
     reload: loadInitial,
     setError,
   };
 }
+
